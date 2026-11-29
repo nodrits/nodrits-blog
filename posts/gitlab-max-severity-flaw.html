@@ -50,22 +50,27 @@
 <main class="article">
   <span class="tag">Tech News</span>
   <h1>GitLab Patches a Maximum-Severity Flaw That Hid for 12 Years</h1>
-  <p class="meta">October 23, 2026 · Nodrits Solutions · 3 min read</p>
+  <p class="meta">October 23, 2026 · Nodrits Solutions · 4 min read</p>
   <img class="hero-img" src="../assets/img/gitlab-max-severity-flaw-card.png" width="1200" height="1200" alt="GitLab Patches a Maximum-Severity Flaw That Hid for 12 Years">
 
-  <p>A single bug report could have handed attackers the keys to thousands of codebases. <strong>On Oct 21, 2026, GitLab released emergency patches for CVE-2026-110264</strong> — a maximum-severity CVSS 10.0 flaw that had been hiding in its code for 12 years.</p>
+  <p>A single bug report could have handed attackers the keys to thousands of codebases. <strong>On Oct 21, 2026, GitLab released emergency patches for CVE-2026-110264</strong> — a maximum-severity CVSS 10.0 flaw that had been hiding in its code for 12 years. A perfect 10.0 is the highest score a vulnerability can receive, and this one earned it: an attacker needed no login and no help from a victim to take over a server.</p>
 
   <h2>What happened</h2>
-  <p>The bug is an integer overflow in GitLab's Regular Expression Compiler. A specially crafted regular expression could let an unauthenticated attacker execute arbitrary code on the GitLab server — no login, no user interaction. It affects self-managed GitLab CE and EE versions all the way back to GitLab 7.0 (June 2014). Fixes landed in versions 19.5.1, 19.4.3 and 19.3.6, with backports down to 18.11.13; GitLab.com and GitLab Dedicated are already patched. The flaw was reported by researcher "joaxcar" through GitLab's HackerOne bug bounty — the same researcher who reported another critical RCE (CVE-2026-97229) just ten days earlier. Internet watchdog Shadowserver tracks more than 2,700 GitLab CE instances exposed online.</p>
+  <p>The bug is an integer overflow in GitLab's Regular Expression Compiler. A specially crafted regular expression could let an unauthenticated attacker execute arbitrary code on the GitLab server — no login, no user interaction. That combination is what makes the flaw so dangerous: the attacker does not need an account, a password, or a careless employee clicking a link. Sending the right crafted input is enough.</p>
+  <p>It affects self-managed GitLab CE and EE versions all the way back to GitLab 7.0 (June 2014). Fixes landed in versions 19.5.1, 19.4.3 and 19.3.6, with backports down to 18.11.13; GitLab.com and GitLab Dedicated are already patched. The twelve-year window is the story here: every self-managed release since June 2014 carried the flaw, which means unpatched servers of almost any age are exposed — and the backports down to 18.11.13 exist precisely because so many older installations are still running.</p>
+  <p>The flaw was reported by researcher "joaxcar" through GitLab's HackerOne bug bounty — the same researcher who reported another critical RCE (CVE-2026-97229) just ten days earlier. Internet watchdog Shadowserver tracks more than 2,700 GitLab CE instances exposed online. That last number is the scale of the exposure: thousands of servers reachable from the internet, each one a potential target now that the flaw — and its fix — are public.</p>
 
   <h2>Why it matters</h2>
-  <p>A self-hosted GitLab holds an organization's source code, secrets and deployment keys. A server takeover means credential theft and potential supply-chain attacks against everything that server builds. This is why maintenance is security, not housekeeping.</p>
+  <p>A self-hosted GitLab holds an organization's source code, secrets and deployment keys. A server takeover means credential theft and potential supply-chain attacks against everything that server builds. The attacker does not just get one codebase; they get the keys to the systems that build and deploy the organization's software, and a foothold from which trusted code can be tampered with. This is why maintenance is security, not housekeeping: the patch is not a chore to schedule, it is the difference between owning your code and handing it to a stranger.</p>
+
+  <h2>What to watch</h2>
+  <p>Two things matter now. First, the patching race: fixes are available in 19.5.1, 19.4.3 and 19.3.6, with backports down to 18.11.13, and GitLab.com and GitLab Dedicated are already patched — so the exposed population is self-managed servers, and the more than 2,700 GitLab CE instances Shadowserver tracks online are the ones to watch. Second, the researcher: "joaxcar" found this flaw and another critical RCE (CVE-2026-97229) just ten days earlier, which suggests GitLab's bug-bounty pipeline is surfacing serious issues in quick succession — and that more scrutiny of old, trusted code is on the way.</p>
 
   <h2>What it means for you</h2>
-  <p>If you run self-managed GitLab, patch immediately — then rotate secrets and keys. Audit what else is internet-exposed. And if you sell development services, this is the case study for why maintenance retainers exist.</p>
+  <p>If you run self-managed GitLab, patch immediately — then rotate secrets and keys. Audit what else is internet-exposed. Patching closes the hole, but a server that was exposed may already have been probed, so rotating credentials is the step that makes the fix complete. And if you sell development services, this is the case study for why maintenance retainers exist: a client running an unpatched server from 2014-era code is carrying twelve years of risk, and the retainer is what keeps that risk from becoming an incident. Use this story — a 10.0 flaw, hiding since June 2014, found by a bounty researcher — to make the case in plain language.</p>
 
   <h2>The Nodrits take</h2>
-  <p>Twelve years. Every release since 2014. The scariest vulnerabilities aren't the novel ones — they're the old ones nobody looked at. AI-assisted code review is about to become the cheapest insurance policy in software.</p>
+  <p>Twelve years. Every release since 2014. The scariest vulnerabilities aren't the novel ones — they're the old ones nobody looked at. AI-assisted code review is about to become the cheapest insurance policy in software. The lesson cuts both ways: old code deserves fresh eyes, and the cheapest time to find a twelve-year-old bug is before an attacker does. For any business running its own servers, this is the week to check what version you are on — and to stop treating patching as optional.</p>
 
   <div class="cta-box">
     <h3>Need a website, SaaS product or AI workflow built right?</h3>

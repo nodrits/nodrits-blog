@@ -50,20 +50,25 @@
 <main class="article">
   <span class="tag">Tech News</span>
   <h1>Daytona Raises $60M at $1B Valuation to Build a Cloud for AI Agents</h1>
-  <p class="meta">October 23, 2026 · Nodrits Solutions · 3 min read</p>
+  <p class="meta">October 23, 2026 · Nodrits Solutions · 4 min read</p>
   <img class="hero-img" src="../assets/img/daytona-agent-cloud-unicorn-card.png" width="1200" height="1200" alt="Daytona Raises $60M at $1B Valuation to Build a Cloud for AI Agents">
 
   <p>Daytona Platforms just became a unicorn. The three-year-old New York startup announced a <strong>$60 million Series B at a $1 billion valuation</strong>, led by FirstMark Growth — and the investor list reads like a who's who of tech: Stripe's Patrick Collison, Shopify's Tobi Lütke, Zoom's Eric Yuan, Datadog's Olivier Pomel, Perplexity's Aravind Srinivas, Quora's Adam D'Angelo (also an OpenAI board member), Mercor's Brendan Foody, plus Qualcomm Ventures, Samsung Next and Okta Ventures. Total funding now stands at $91 million.</p>
 
   <h2>What happened</h2>
   <p>Daytona announced the round on October 23, 2026. FirstMark also led the company's $24 million Series A back in February. Daytona's pitch: today's cloud was designed for long-lived services, but AI agents work differently — they spin up thousands of short, stateful jobs nobody planned in advance. So Daytona is building a cloud specifically for long-running agents: like giving every agent its own computer, with sandboxed Linux, Windows, macOS and GPU access on one platform.</p>
+  <p>Two parts of that pitch deserve attention. First, the continuity: FirstMark led the $24 million Series A in February and led this $60 million Series B too, so the same lead investor backed Daytona twice in one year. Second, the product idea itself: a cloud built for long-running agents, where every agent gets its own computer, with sandboxed Linux, Windows, macOS and GPU access on one platform. The point of the "own computer" comparison is isolation — each agent gets a sandboxed environment, across operating systems, with GPU access.</p>
 
   <h2>Why it matters</h2>
   <p>This is a strong signal of where AI infrastructure money is moving. Model capabilities are commoditizing — the bottleneck is shifting to <em>running</em> agents reliably at scale. When the CEOs of Stripe, Shopify, Zoom and Datadog all write checks to the same dev-infrastructure startup, it's a bet that agentic workloads will need purpose-built infrastructure, not just bigger GPUs.</p>
   <blockquote>"Agents don't work like the long-lived services today's cloud was designed for. They spin up thousands of short, stateful jobs nobody planned in advance, and they need a cloud built for that." — Ivan Burazin, founder of Daytona</blockquote>
+  <p>Burazin's quote is the clearest version of the argument, and it is worth reading literally. Today's cloud was designed for long-lived services — things that start up, stay up and serve requests. Agents do the opposite: they spin up thousands of short, stateful jobs nobody planned in advance. "Short" and "stateful" together are the problem — each job is brief, but it carries state that has to survive and be kept apart from the next job.</p>
+
+  <h2>What to watch</h2>
+  <p>Watch whether the agent cloud becomes a category or stays one company's pitch. The signal in this round is the breadth of the backing — FirstMark leading twice, the $24 million Series A in February followed by the $60 million Series B in October, and angels and funds spanning Stripe, Shopify, Zoom, Datadog, Perplexity, Quora, Mercor, Qualcomm Ventures, Samsung Next and Okta Ventures — but a valuation is not a product verdict. The test, on Daytona's own framing, is whether long-running agents get cheaper to run and more reliable on purpose-built infrastructure than on the cloud built for long-lived services.</p>
 
   <h2>What it means for you</h2>
-  <p>If you're building AI products or automations, the infrastructure conversation is changing: stateful, sandboxed environments per agent are becoming a first-class primitive. For businesses, this means AI agents will get cheaper to run and more reliable — the difference between a demo that impresses and a workflow that actually ships.</p>
+  <p>If you're building AI products or automations, the infrastructure conversation is changing: stateful, sandboxed environments per agent are becoming a first-class primitive. For businesses, this means AI agents will get cheaper to run and more reliable — the difference between a demo that impresses and a workflow that actually ships. A demo proves an agent can do a task once; a workflow that ships proves it can do it again and again, reliably, at a cost that makes sense — and that is exactly the gap Daytona says its cloud is built to close.</p>
 
   <h2>The Nodrits take</h2>
   <p>The smartest money in tech just voted: the agent economy needs its own cloud. We build AI workflows for businesses — and the day agents have proper infrastructure, automation stops being a pilot project and becomes the default. Are you building on agents yet, or still watching? Drop your take in the comments.</p>

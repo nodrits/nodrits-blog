@@ -50,19 +50,27 @@
 <main class="article">
   <span class="tag">Tech News</span>
   <h1>One AI Model Needs 59 Computer Chips to Run</h1>
-  <p class="meta">October 26, 2026 · Nodrits Solutions · 4 min read</p>
+  <p class="meta">October 26, 2026 · Nodrits Solutions · 3 min read</p>
   <img class="hero-img" src="../assets/img/cerebras-59-wafers-kimi-card.png" alt="One AI Model Needs 59 Computer Chips to Run" width="1200" height="1200">
 
-  <p>How do you run a model with three trillion parameters? Cerebras has published the answer in wafer math: split Moonshot AI’s Kimi K3 across 59 of its wafer-scale chips, keep the weights parked on chip, and move only activations between stages — targeting 1,000 to 2,000-plus tokens per second.</p>
+
+  <p>How do you run a model with three trillion parameters? Cerebras has published the answer in wafer math: split Moonshot AI's Kimi K3 across 59 of its wafer-scale chips, keep the weights parked on chip, and move only activations between stages — targeting 1,000 to 2,000-plus tokens per second.</p>
 
   <h2>What happened</h2>
-  <p>In a technical post dated October 22, 2026, Cerebras walks through how its WSE-3T wafers serve trillion-parameter models, using the roughly 3-trillion-parameter Kimi K3 as the worked example. Each wafer holds 44 GB of on-chip memory, and at 4-bit weight quantization each of Kimi K3’s 93 layers is about 16 GB. Dense layers need extra room for a key-value cache, so one dense layer occupies a full wafer; linear-attention layers keep a small fixed-size state, so two fit on a wafer. Kimi K3 has 69 linear layers and 24 dense layers: 35 wafers for the linear layers plus 24 for the dense layers, 59 total.</p><p>The wafers connect in a pipeline, with activations moving between wafers via RDMA over Ethernet at about 2 microseconds per hop. Weights stay on the chips. Cerebras itself is careful about what this is: an illustrative deployment recipe, not a measured public demonstration serving real users, and it does not publish a tokens-per-second-per-megawatt figure for this layout.</p>
+  <p>In a technical post dated October 22, 2026, Cerebras walks through how its WSE-3T wafers serve trillion-parameter models, using the roughly 3-trillion-parameter Kimi K3 as the worked example. Each wafer holds 44 GB of on-chip memory, and at 4-bit weight quantization each of Kimi K3's 93 layers is about 16 GB.</p>
+  <p>Dense layers need extra room for a key-value cache, so one dense layer occupies a full wafer; linear-attention layers keep a small fixed-size state, so two fit on a wafer. Kimi K3 has 69 linear layers and 24 dense layers: 35 wafers for the linear layers plus 24 for the dense layers, 59 total.</p>
+  <p>The wafers connect in a pipeline, with activations moving between wafers via RDMA over Ethernet at about 2 microseconds per hop. Weights stay on the chips. Cerebras itself is careful about what this is: an illustrative deployment recipe, not a measured public demonstration serving real users, and it does not publish a tokens-per-second-per-megawatt figure for this layout.</p>
 
   <h2>Why it matters</h2>
-  <p>Frontier inference is becoming an exercise in keeping weights still and moving as little else as possible. Giant models no longer fit on one chip or one server, and the honest metric is speed per watt at matched speed — a number this post does not give. Still, the recipe is the point: the model is no longer the hard part. The plumbing is. And as open-weight giants get cheaper to run, the cost floor for frontier-adjacent intelligence keeps falling.</p>
+  <p>Frontier inference is becoming an exercise in keeping weights still and moving as little else as possible. Giant models no longer fit on one chip or one server, and the honest metric is speed per watt at matched speed — a number this post does not give.</p>
+  <p>Still, the recipe is the point: the model is no longer the hard part. The plumbing is. And as open-weight giants get cheaper to run, the cost floor for frontier-adjacent intelligence keeps falling.</p>
 
   <h2>What it means for you</h2>
-  <p>Rent the recipe and watch the meter. Ask vendors for speed per watt, not just speed, and plan for models that keep growing rather than shrinking. Open-weight giants still need serious hardware — but the direction is clear, and it favors teams that design for cheap, fast inference from day one.</p>
+  <p>Rent the recipe and watch the meter. Ask vendors for speed per watt, not just speed, and plan for models that keep growing rather than shrinking. A tokens-per-second number on its own tells you how fast the answer arrives; it does not tell you what that speed costs to sustain, and for a business paying for inference, the second question is the one that decides whether a giant model is affordable in practice.</p>
+  <p>Open-weight giants still need serious hardware — but the direction is clear, and it favors teams that design for cheap, fast inference from day one.</p>
+
+  <h2>What to watch</h2>
+  <p>Watch whether Cerebras, or anyone else, turns this illustrative recipe into a measured public demonstration serving real users — and whether a tokens-per-second-per-megawatt figure for this layout ever appears. Until then, the 59-wafer layout is best read as a map of the problem: it shows how a 3-trillion-parameter model can be split across hardware, and how much of the challenge now lives in the connections between chips rather than in the model itself.</p>
 
   <h2>The Nodrits take</h2>
   <p>The model is no longer the hard part; the plumbing around it is. Will giant open models beat the closed labs on cost alone? Tell us your take in the comments.</p>
