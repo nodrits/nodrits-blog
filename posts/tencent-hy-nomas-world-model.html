@@ -12,6 +12,26 @@
 <meta property="og:description" content="Tencent's Hunyuan team has open-sourced Hy-Nomas, a free-form interactive world-generation video model. Type text instructions and camera moves, and it builds a persistent world segment by segment — distilled to run on one RTX 4090.">
 <meta property="og:image" content="../assets/img/tencent-hy-nomas-world-model-card.png">
 <link rel="stylesheet" href="../assets/style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nodrits-blog.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tencent's Hy-Nomas Lets You Direct an Entire Video World — on a Single RTX 4090",
+      "item": "https://nodrits-blog.vercel.app/posts/tencent-hy-nomas-world-model.html"
+    }
+  ]
+}
+    </script>
 </head>
 <body>
 <header class="site-header">
@@ -25,11 +45,13 @@
   </div>
 </header>
 
+<nav class="breadcrumbs" aria-label="Breadcrumb" style="max-width: 1080px; margin: 0 auto; padding: 14px 20px 0; font-size: 0.9rem; color: #666;"><a href="../index.html">Home</a> &nbsp;›&nbsp; <span aria-current="page">Tencent&#x27;s Hy-Nomas Lets You Direct an Entire Video World — on a Single RTX 4090</span></nav>
+
 <main class="article">
   <span class="tag">Tech News</span>
   <h1>Tencent's Hy-Nomas Lets You Direct an Entire Video World — on a Single RTX 4090</h1>
   <p class="meta">October 24, 2026 · Nodrits Solutions · 4 min read</p>
-  <img class="hero-img" src="../assets/img/tencent-hy-nomas-world-model-card.png" alt="Tencent's Hy-Nomas Lets You Direct an Entire Video World — on a Single RTX 4090">
+  <img class="hero-img" src="../assets/img/tencent-hy-nomas-world-model-card.png" width="1200" height="1200" alt="Tencent's Hy-Nomas Lets You Direct an Entire Video World — on a Single RTX 4090">
 
   <p>Tencent's Hunyuan team has released <strong>Hy-Nomas</strong> ("Towards Free-Form Interactive World Generation") as open weights on Hugging Face — an AI video model that doesn't just generate a clip, it builds a <em>world</em>. You direct it segment by segment with plain text instructions — "introduce a bridge", "change the scene to night", "move the camera forward" — and a persistent key/value cache keeps the world coherent across every turn, so earlier scenes are "remembered" as the story continues. And here's the part that matters: a distilled single-GPU configuration runs it on <strong>one NVIDIA GeForce RTX 4090</strong> — no data center, no rented GPU cluster, just a gaming rig.</p>
 
