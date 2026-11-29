@@ -1,3 +1,12 @@
+/* Self-hosted Inter (weights 400/500/600/700/800) — replaces the Google Fonts CDN link.
+   Files live in assets/fonts/ (Inter v4.1, official release https://github.com/rsms/inter/releases/tag/v4.1).
+   Paths are relative to this stylesheet (assets/style.css), so they resolve for both
+   index.html (assets/style.css) and posts (../assets/style.css). */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Inter-Regular.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/Inter-Medium.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/Inter-SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Inter-Bold.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/Inter-ExtraBold.woff2') format('woff2')}
 :root{
   --ink:#1a2230; --muted:#5b6575; --accent:#0e7c5c; --accent-dark:#0a5f47;
   --bg:#ffffff; --soft:#f4f6f8; --line:#e4e8ee; --yellow:#ffd60a;
